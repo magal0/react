@@ -1,41 +1,74 @@
+// import { useRef, useState } from 'react'
 
-  import { lazy, Suspense } from "react";
-  import { createBrowserRouter, RouterProvider } from "react-router-dom";
+// const App = () => {
+//   let inpRef=useRef(null)
+//   let [str,setStr]=useState("")
 
-  import Layout from "./pages/Layout";
-  import Loading from "./pages/Loading";
+//   return (
+//     <div>
+//       <button onClick={()=>setStr(inpRef.current.value)}>click</button>
+//       <button onClick={()=>inpRef.current.focus()}>focus</button>
+//       <h1>{str}</h1>
+//       <input type="text" ref={inpRef} />
+//     </div>
+//   )
+// }
 
-  const BigHome = lazy(() => import("./components/Home/Home"));
-  const BigContact = lazy(() => import("./components/Contact/Contact"));
-  const NotFound = lazy(() => import("./pages/NotFound"));
+// export default App
 
-  const router = createBrowserRouter([
-    {
-      path: "/",
-      element: <Layout />,
-      children: [
-        {
-          index: true,
-          element: <BigHome />,
-        },
-        {
-          path: "contact",
-          element: <BigContact />,
-        }
-      ],
-    },
-    {
-      path: "*",
-      element: <NotFound />,
-    },
-  ]);
 
-  function App() {
-    return (
-      <Suspense fallback={<Loading />}>
-        <RouterProvider router={router} />
-      </Suspense>
-    );
+
+
+import { act, useReducer } from 'react'
+
+export const initialState ={
+  value:0,
+  data:[{id:1,name:'Ahmad',statuse:false}]
+}
+
+export function reduser(state,action) {
+  if(action.key=='delete'){
+    return {data:state.data.filter((el) => el.id !=action.value)}
   }
+  if(action.key=='edit'){
+    return {data:state.data.map((el)=>el.id==action.value.id?action.value:el)}
+  }
+  if(action.key=='add'){
+    return {data:[...state.data,action.value]}
+  }
+  return state
+}
 
-  export default App;
+const App = () => {
+  const [state,dispatch]=useReducer(reduser,initialState)
+  return (
+    <div>
+      <div>
+        <form onSubmit={(el)=>{
+           el.preventDefault()
+           let obj={
+            id:Date.now(),
+            name:el.target.name.value,
+            status:false
+           }
+           dispatch({key:'add',value:obj})
+        }}>
+          <input type="text" name='name' />
+          <button type='submit'>Submit</button>
+        </form>
+      </div>
+      {
+        state.data.map((el) => {
+          return <div>
+            <h1>{el.name}</h1>
+            <h2>{el.status?'Active':'Inactive'}</h2>
+            <button onClick={()=>dispatch({key:'delete',value:el.id})}>delete</button>
+            <input type="checkbox" checked={el.status} onChange={()=>dispatch({key:'edit',value:{...el,status:!el.status}})} />
+          </div>
+        })
+      }
+    </div>
+  )
+}
+
+export default App
