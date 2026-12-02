@@ -4,9 +4,10 @@ import { Link, Outlet } from 'react-router'
 const Layout = () => {
   return (
     <div>
-            <Link to={"/"}>Home</Link>
-            <Link to={"/about"}>About</Link>
-            <Link to={"/todos"}>Todos</Link>
+            {/* <Link to={"/"}></Link> */}
+            <Link to={"/home"}>Users</Link>
+            <Link to={"/about"}>Catalogs</Link>
+            <Link to={"/todos"}>Products</Link>
             <Outlet/>
            </div>
   )
