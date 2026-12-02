@@ -1,18 +1,15 @@
+import React from 'react'
+import { Link, Outlet } from 'react-router'
 
-import { Outlet } from "react-router-dom";
-import Header from "../components/ui/Header/Header";
-
-function Layout() {
+const Layout = () => {
   return (
-    <>
-      <Header />
-
-      <main>
-        <Outlet />
-      </main>
-
-    </>
-  );
+    <div>
+            <Link to={"/"}>Home</Link>
+            <Link to={"/about"}>About</Link>
+            <Link to={"/todos"}>Todos</Link>
+            <Outlet/>
+           </div>
+  )
 }
 
-export default Layout;
+export default Layout
